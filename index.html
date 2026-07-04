@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Crime Record Management System — Pakistan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ════ SIDEBAR ════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo-mark">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <path d="M14 2L25 8v12L14 26 3 20V8z" stroke="var(--accent)" stroke-width="2" fill="none"/>
+        <path d="M14 6l8 4.5V19L14 23.5 6 19v-8.5z" fill="var(--accent)" opacity=".15"/>
+        <circle cx="14" cy="14" r="3" fill="var(--accent)"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-title">CRMS</span>
+      <span class="logo-sub">Pakistan Police</span>
+    </div>
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">&#8203;</button>
+  </div>
+
+  <nav class="nav-menu">
+    <div class="nav-section-label">Overview</div>
+    <a href="#" class="nav-item active" onclick="showPage('dashboard',this)">
+      <i class="icon">⬡</i><span>Dashboard</span>
+    </a>
+
+    <div class="nav-section-label">Case Management</div>
+    <a href="#" class="nav-item" onclick="showPage('cases',this)">
+      <i class="icon">⊞</i><span>Cases &amp; FIR</span>
+      <span class="nav-badge">15</span>
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('arrests',this)">
+      <i class="icon">⊟</i><span>Arrests &amp; Bail</span>
+      <span class="nav-badge">15</span>
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('evidence',this)">
+      <i class="icon">◈</i><span>Evidence</span>
+      <span class="nav-badge">15</span>
+    </a>
+
+    <div class="nav-section-label">People</div>
+    <a href="#" class="nav-item" onclick="showPage('criminals',this)">
+      <i class="icon">◉</i><span>Criminals</span>
+      <span class="nav-badge danger">20</span>
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('victims',this)">
+      <i class="icon">◎</i><span>Victims</span>
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('witnesses',this)">
+      <i class="icon">◌</i><span>Witnesses</span>
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('officers',this)">
+      <i class="icon">◆</i><span>Officers</span>
+    </a>
+
+    <div class="nav-section-label">Intelligence</div>
+    <a href="#" class="nav-item" onclick="showPage('wanted',this)">
+      <i class="icon">⚠</i><span>Most Wanted</span>
+      <span class="nav-badge danger">6</span>
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('vehicles',this)">
+      <i class="icon">▣</i><span>Vehicles</span>
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('weapons',this)">
+      <i class="icon">⊕</i><span>Weapons</span>
+    </a>
+
+    <div class="nav-section-label">Administration</div>
+    <a href="#" class="nav-item" onclick="showPage('stations',this)">
+      <i class="icon">⊜</i><span>Police Stations</span>
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('crimetypes',this)">
+      <i class="icon">≋</i><span>Crime Types</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+      <span id="theme-icon">☀</span>
+      <span id="theme-label">Light Mode</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ════ MAIN ════ -->
+<main class="main" id="main">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="breadcrumb">
+        <span id="page-title">Dashboard</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-time" id="clock"></div>
+      <div class="db-status" id="dbStatus" title="Database connection status">
+        <span class="db-dot"></span>
+        <span class="db-text">SQL Server</span>
+      </div>
+      <div class="user-avatar">SP</div>
+    </div>
+  </header>
+
+  <!-- PAGE: DASHBOARD -->
+  <section class="page active" id="page-dashboard">
+    <div class="page-intro">
+      <h1 class="page-heading">System Overview</h1>
+      <p class="page-sub">Real-time crime statistics — CrimeRecordManagementSystem</p>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stats-grid">
+      <div class="stat-card" style="--card-accent:#ef4444">
+        <div class="stat-label">Total Cases</div>
+        <div class="stat-number" id="stat-cases">15</div>
+        <div class="stat-meta">↑ 3 this month</div>
+      </div>
+      <div class="stat-card" style="--card-accent:#f97316">
+        <div class="stat-label">Active Criminals</div>
+        <div class="stat-number" id="stat-criminals">20</div>
+        <div class="stat-meta">6 most wanted</div>
+      </div>
+      <div class="stat-card" style="--card-accent:#3b82f6">
+        <div class="stat-label">Officers</div>
+        <div class="stat-number" id="stat-officers">15</div>
+        <div class="stat-meta">10 stations</div>
+      </div>
+      <div class="stat-card" style="--card-accent:#22c55e">
+        <div class="stat-label">Cases Closed</div>
+        <div class="stat-number" id="stat-closed">7</div>
+        <div class="stat-meta">47% resolution rate</div>
+      </div>
+      <div class="stat-card" style="--card-accent:#a855f7">
+        <div class="stat-label">Evidence Items</div>
+        <div class="stat-number">15</div>
+        <div class="stat-meta">Across all cases</div>
+      </div>
+      <div class="stat-card" style="--card-accent:#eab308">
+        <div class="stat-label">Bail Active</div>
+        <div class="stat-number">5</div>
+        <div class="stat-meta">Rs 7.8M total</div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW -->
+    <div class="charts-row">
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <span class="chart-title">Cases by Status</span>
+          <span class="chart-sub">All 15 recorded cases</span>
+        </div>
+        <canvas id="chartStatus" height="200"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Crime Severity</span>
+          <span class="chart-sub">By crime type classification</span>
+        </div>
+        <canvas id="chartSeverity" height="200"></canvas>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Cases by Province</span>
+          <span class="chart-sub">Police station distribution</span>
+        </div>
+        <canvas id="chartProvince" height="200"></canvas>
+      </div>
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <span class="chart-title">Monthly Case Filing</span>
+          <span class="chart-sub">2023 – 2024</span>
+        </div>
+        <canvas id="chartMonthly" height="200"></canvas>
+      </div>
+    </div>
+
+    <!-- MOST WANTED QUICK VIEW -->
+    <div class="section-card">
+      <div class="section-header">
+        <span class="section-title">⚠ Active Most Wanted</span>
+        <button class="btn-link" onclick="showPage('wanted',null)">View all →</button>
+      </div>
+      <div class="wanted-grid" id="wanted-quick"></div>
+    </div>
+  </section>
+
+  <!-- PAGE: CASES & FIR -->
+  <section class="page" id="page-cases">
+    <div class="page-header-row">
+      <div>
+        <h1 class="page-heading">Cases &amp; FIR</h1>
+        <p class="page-sub">Case management · First Information Reports</p>
+      </div>
+      <button class="btn-primary" onclick="openModal('cases')">+ Add Case</button>
+    </div>
+    <div class="tab-bar">
+      <button class="tab active" onclick="switchTab(this,'cases','tab-cases-list')">Cases</button>
+      <button class="tab" onclick="switchTab(this,'cases','tab-fir-list')">FIR</button>
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search by case number, location, status…" oninput="filterTable(this,'cases-table')" class="search-input"/>
+    </div>
+    <div class="tab-content active" id="tab-cases-list">
+      <div class="table-wrap"><table id="cases-table" class="data-table">
+        <thead><tr><th>Case #</th><th>Crime Type</th><th>Station</th><th>Location</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="cases-tbody"></tbody>
+      </table></div>
+    </div>
+    <div class="tab-content" id="tab-fir-list">
+      <div class="table-wrap"><table id="fir-table" class="data-table">
+        <thead><tr><th>FIR #</th><th>Case ID</th><th>Complainant</th><th>Filed Date</th><th>Approved</th><th>Actions</th></tr></thead>
+        <tbody id="fir-tbody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- PAGE: ARRESTS & BAIL -->
+  <section class="page" id="page-arrests">
+    <div class="page-header-row">
+      <div>
+        <h1 class="page-heading">Arrests &amp; Bail</h1>
+        <p class="page-sub">Arrest records · Bail orders</p>
+      </div>
+      <button class="btn-primary" onclick="openModal('arrests')">+ Add Arrest</button>
+    </div>
+    <div class="tab-bar">
+      <button class="tab active" onclick="switchTab(this,'arrests','tab-arrests-list')">Arrests</button>
+      <button class="tab" onclick="switchTab(this,'arrests','tab-bail-list')">Bail Orders</button>
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search arrests…" oninput="filterTable(this,'arrests-table')" class="search-input"/>
+    </div>
+    <div class="tab-content active" id="tab-arrests-list">
+      <div class="table-wrap"><table id="arrests-table" class="data-table">
+        <thead><tr><th>ID</th><th>Criminal</th><th>Case</th><th>Officer</th><th>Date</th><th>Custody</th><th>Jail</th><th>Actions</th></tr></thead>
+        <tbody id="arrests-tbody"></tbody>
+      </table></div>
+    </div>
+    <div class="tab-content" id="tab-bail-list">
+      <div class="table-wrap"><table id="bail-table" class="data-table">
+        <thead><tr><th>ID</th><th>Arrest ID</th><th>Amount (Rs)</th><th>Court</th><th>Judge</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="bail-tbody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- PAGE: EVIDENCE -->
+  <section class="page" id="page-evidence">
+    <div class="page-header-row">
+      <div>
+        <h1 class="page-heading">Evidence</h1>
+        <p class="page-sub">Physical · Digital · Biological · Documentary</p>
+      </div>
+      <button class="btn-primary" onclick="openModal('evidence')">+ Add Evidence</button>
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search evidence by type, location, status…" oninput="filterTable(this,'evidence-table')" class="search-input"/>
+    </div>
+    <div class="table-wrap"><table id="evidence-table" class="data-table">
+      <thead><tr><th>ID</th><th>Case ID</th><th>Type</th><th>Description</th><th>Collected By</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="evidence-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <!-- PAGE: CRIMINALS -->
+  <section class="page" id="page-criminals">
+    <div class="page-header-row">
+      <div>
+        <h1 class="page-heading">Criminals</h1>
+        <p class="page-sub">Criminal records · Fingerprints · Status</p>
+      </div>
+      <button class="btn-primary" onclick="openModal('criminals')">+ Add Criminal</button>
+    </div>
+    <div class="filter-row">
+      <input type="text" placeholder="Search by name, CNIC, address…" oninput="filterTable(this,'criminals-table')" class="search-input"/>
+      <select onchange="filterBySelect(this,'criminals-table',3)" class="filter-select">
+        <option value="">All Genders</option><option value="M">Male</option><option value="F">Female</option>
+      </select>
+      <select onchange="filterBySelect(this,'criminals-table',7)" class="filter-select">
+        <option value="">All Status</option><option value="Yes">Wanted</option><option value="No">Not Wanted</option>
+      </select>
+    </div>
+    <div class="table-wrap"><table id="criminals-table" class="data-table">
+      <thead><tr><th>ID</th><th>Name</th><th>CNIC</th><th>Gender</th><th>Nationality</th><th>Blood</th><th>DOB</th><th>Wanted</th><th>Actions</th></tr></thead>
+      <tbody id="criminals-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <!-- PAGE: VICTIMS -->
+  <section class="page" id="page-victims">
+    <div class="page-header-row">
+      <div><h1 class="page-heading">Victims</h1><p class="page-sub">Victim profiles · Injury status · Emergency contacts</p></div>
+      <button class="btn-primary" onclick="openModal('victims')">+ Add Victim</button>
+    </div>
+    <div class="search-bar"><input type="text" placeholder="Search victims…" oninput="filterTable(this,'victims-table')" class="search-input"/></div>
+    <div class="table-wrap"><table id="victims-table" class="data-table">
+      <thead><tr><th>ID</th><th>Name</th><th>CNIC</th><th>Gender</th><th>Contact</th><th>Occupation</th><th>Injury</th><th>Actions</th></tr></thead>
+      <tbody id="victims-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <!-- PAGE: WITNESSES -->
+  <section class="page" id="page-witnesses">
+    <div class="page-header-row">
+      <div><h1 class="page-heading">Witnesses</h1><p class="page-sub">Witness registry · Protection status · Credibility</p></div>
+      <button class="btn-primary" onclick="openModal('witnesses')">+ Add Witness</button>
+    </div>
+    <div class="search-bar"><input type="text" placeholder="Search witnesses…" oninput="filterTable(this,'witnesses-table')" class="search-input"/></div>
+    <div class="table-wrap"><table id="witnesses-table" class="data-table">
+      <thead><tr><th>ID</th><th>Name</th><th>CNIC</th><th>Contact</th><th>Relation</th><th>Anonymous</th><th>Protection</th><th>Credibility</th><th>Actions</th></tr></thead>
+      <tbody id="witnesses-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <!-- PAGE: OFFICERS -->
+  <section class="page" id="page-officers">
+    <div class="page-header-row">
+      <div><h1 class="page-heading">Officers</h1><p class="page-sub">Force personnel · Ranks · Station assignments</p></div>
+      <button class="btn-primary" onclick="openModal('officers')">+ Add Officer</button>
+    </div>
+    <div class="search-bar"><input type="text" placeholder="Search officers by name, badge, rank…" oninput="filterTable(this,'officers-table')" class="search-input"/></div>
+    <div class="table-wrap"><table id="officers-table" class="data-table">
+      <thead><tr><th>Badge</th><th>Name</th><th>Rank</th><th>CNIC</th><th>Contact</th><th>Station</th><th>Joining</th><th>Salary</th><th>Active</th><th>Actions</th></tr></thead>
+      <tbody id="officers-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <!-- PAGE: MOST WANTED -->
+  <section class="page" id="page-wanted">
+    <div class="page-header-row">
+      <div><h1 class="page-heading">Most Wanted</h1><p class="page-sub">High-priority fugitive tracking</p></div>
+      <button class="btn-primary" onclick="openModal('wanted')">+ Add to List</button>
+    </div>
+    <div class="search-bar"><input type="text" placeholder="Search wanted list…" oninput="filterTable(this,'wanted-table')" class="search-input"/></div>
+    <div class="wanted-cards" id="wanted-cards"></div>
+    <div class="table-wrap" style="margin-top:2rem"><table id="wanted-table" class="data-table">
+      <thead><tr><th>ID</th><th>Criminal</th><th>Danger</th><th>Reward (Rs)</th><th>Last Seen</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="wanted-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <!-- PAGE: VEHICLES -->
+  <section class="page" id="page-vehicles">
+    <div class="page-header-row">
+      <div><h1 class="page-heading">Vehicles</h1><p class="page-sub">Registered vehicles · Stolen tracking</p></div>
+      <button class="btn-primary" onclick="openModal('vehicles')">+ Add Vehicle</button>
+    </div>
+    <div class="search-bar"><input type="text" placeholder="Search by reg no, make, model, owner…" oninput="filterTable(this,'vehicles-table')" class="search-input"/></div>
+    <div class="table-wrap"><table id="vehicles-table" class="data-table">
+      <thead><tr><th>Reg No</th><th>Type</th><th>Make</th><th>Model</th><th>Color</th><th>Owner</th><th>Stolen</th><th>Actions</th></tr></thead>
+      <tbody id="vehicles-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <!-- PAGE: WEAPONS -->
+  <section class="page" id="page-weapons">
+    <div class="page-header-row">
+      <div><h1 class="page-heading">Weapons</h1><p class="page-sub">Weapons registry · Recovery status</p></div>
+      <button class="btn-primary" onclick="openModal('weapons')">+ Add Weapon</button>
+    </div>
+    <div class="search-bar"><input type="text" placeholder="Search weapons…" oninput="filterTable(this,'weapons-table')" class="search-input"/></div>
+    <div class="table-wrap"><table id="weapons-table" class="data-table">
+      <thead><tr><th>ID</th><th>Type</th><th>Make</th><th>Serial No</th><th>Licensed</th><th>Recovery</th><th>Storage</th><th>Actions</th></tr></thead>
+      <tbody id="weapons-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <!-- PAGE: POLICE STATIONS -->
+  <section class="page" id="page-stations">
+    <div class="page-header-row">
+      <div><h1 class="page-heading">Police Stations</h1><p class="page-sub">Station network across Pakistan</p></div>
+      <button class="btn-primary" onclick="openModal('stations')">+ Add Station</button>
+    </div>
+    <div class="search-bar"><input type="text" placeholder="Search stations by name, city, district…" oninput="filterTable(this,'stations-table')" class="search-input"/></div>
+    <div class="stations-grid" id="stations-cards"></div>
+    <div class="table-wrap" style="margin-top:2rem"><table id="stations-table" class="data-table">
+      <thead><tr><th>Code</th><th>Name</th><th>City</th><th>District</th><th>Province</th><th>Incharge</th><th>Contact</th><th>Actions</th></tr></thead>
+      <tbody id="stations-tbody"></tbody>
+    </table></div>
+  </section>
+
+  <!-- PAGE: CRIME TYPES -->
+  <section class="page" id="page-crimetypes">
+    <div class="page-header-row">
+      <div><h1 class="page-heading">Crime Types</h1><p class="page-sub">Penal codes · Severity · Sentence limits</p></div>
+      <button class="btn-primary" onclick="openModal('crimetypes')">+ Add Type</button>
+    </div>
+    <div class="search-bar"><input type="text" placeholder="Search crime types…" oninput="filterTable(this,'crimetypes-table')" class="search-input"/></div>
+    <div class="table-wrap"><table id="crimetypes-table" class="data-table">
+      <thead><tr><th>ID</th><th>Crime Name</th><th>Severity</th><th>Penal Code</th><th>Max Sentence</th><th>Bailable</th><th>Description</th><th>Actions</th></tr></thead>
+      <tbody id="crimetypes-tbody"></tbody>
+    </table></div>
+  </section>
+
+</main>
+
+<!-- ════ MODAL ════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle">Add Record</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="API_LIVE ? saveRecordApi() : saveRecord()" id="saveBtn">Save Record</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TOAST ════ -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/api.js"></script>
+</body>
+</html>
